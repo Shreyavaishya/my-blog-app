@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+Blog Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-performance, dark-themed blog application built with **React**, **TanStack Query**, and **Tailwind CSS**. This project features a dual-panel layout for seamless browsing and reading, mimicking modern documentation and dashboard interfaces.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* **Dual-Panel Interface**: A scrollable left sidebar for blog listings and a expansive right panel for full article reading.
+* **Server State Management**: Powered by TanStack Query for efficient data fetching, caching, and automatic revalidation.
+* **Dynamic Loading**: Skeleton loaders and spinners provide visual feedback during data transitions.
+* **Modern Styling**: Fully responsive UI built with Tailwind CSS v4 and shadcn/ui components.
+* **CRUD Operations**: Full integration with a JSON-Server backend to fetch all blogs, view single posts, and create new articles.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Frontend**: React (Vite), TypeScript
+* **Data Fetching**: TanStack Query (v5)
+* **API Client**: Axios
+* **Styling**: Tailwind CSS & shadcn/ui
+* **Icons**: Lucide React
+* **Backend**: JSON-Server (Mock REST API)
 
-## Expanding the ESLint configuration
+## 📋 Evaluation Criteria Satisfaction
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+This project was built to satisfy the following requirements:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* ✅ **TanStack Query**: Implemented `useQuery` for fetching lists and individual IDs, and `useMutation` for creating posts.
+* ✅ **Tailwind CSS**: Used for the entire layout, including custom dark-mode colors and responsive split-screen flexbox.
+* ✅ **shadcn/ui**: Integrated `Card`, `Dialog`, and `Skeleton` components for a polished look and feel.
+* ✅ **Code Organization**: Logic is separated into custom hooks (`/hooks`) and a modular component structure.
+* ✅ **Error Handling**: Implemented error states for failed fetches and loading indicators for a better UX.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🏃 Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/ca-monk-blog.git
+cd ca-monk-blog
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+
+### 3. Start the Mock Backend
+
+This project uses `json-server` to simulate a REST API. Ensure this is running in its own terminal tab:
+
+```bash
+npx json-server --watch db.json --port 3000
+
+```
+
+### 4. Start the Frontend
+
+```bash
+npm run dev
+
+```
+
+The app will be available at `http://localhost:5173`.
+
+## 📂 Project Structure
+
+```text
+src/
+├── hooks/
+│   └── useBlogs.ts    # Custom TanStack Query hooks (Get All, Get ID, Post)
+├── components/
+│   └── ui/            # shadcn/ui components
+├── App.tsx            # Main layout and panel logic
+├── main.tsx           # QueryClientProvider setup
+└── index.css          # Tailwind 4 directives
+
+```
+
+## 📄 API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| **GET** | `/blogs` | Get all blog posts |
+| **GET** | `/blogs/:id` | Get a specific blog by ID |
+| **POST** | `/blogs` | Create a new blog post |
+
+---
+
+**Author**: Shreya Vaishya
+**Year**: 2026
